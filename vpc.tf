@@ -1,37 +1,11 @@
 # ------------------------------------------------------------
 # Task: VPC, Internet Gateway, public and private subnets,
 # NAT Gateway, 2 route tables, 2 instances (public + private)
-# Region and zone are variables below, so they change in one place
+# Values come from variables.tf; outputs are in outputs.tf
 # ------------------------------------------------------------
 
 provider "aws" {
   region = var.region
-}
-
-# Change these values before running terraform apply
-variable "region" {
-  description = "AWS region"
-  default     = "ap-south-1" # Mumbai
-}
-
-variable "az" {
-  description = "Availability Zone inside the region"
-  default     = "ap-south-1a"
-}
-
-variable "key_name" {
-  description = "Key pair (.ppk) for the public instance, used in PuTTY"
-  default     = "nrk-tf-K_0.1"
-}
-
-variable "private_key_name" {
-  description = "Key pair (.pem) for the private instance"
-  default     = "nrk-private-key"
-}
-
-variable "my_ip" {
-  description = "Your public IP with /32, allowed to SSH into the public instance"
-  default     = "0.0.0.0/0" # replace with your IP, for example 49.36.10.20/32
 }
 
 # 1. VPC (same resource name as before, so Terraform does not recreate it)
@@ -223,13 +197,4 @@ resource "aws_instance" "private_instance" {
   tags = {
     Name = "naurav_private_instance"
   }
-}
-
-# Printed after terraform apply
-output "public_instance_ip" {
-  value = aws_instance.public_instance.public_ip
-}
-
-output "private_instance_ip" {
-  value = aws_instance.private_instance.private_ip
 }
