@@ -21,6 +21,9 @@ variable "az" {
 
 variable "key_name" {
   description = "Key pair (.pem) for the private instance"
+  default     = "nrk-tf-K_0.1"
+variable "private_key_name" {
+  description = "Key pair (.pem) for the private instance"
   default     = "nrk-private-key"
 }
 
