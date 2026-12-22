@@ -11,12 +11,12 @@ provider "aws" {
 # Change these values before running terraform apply
 variable "region" {
   description = "AWS region. Mumbai (ap-south-1) already has 5 VPCs, the default limit"
-  default     = "ap-southeast-1" # Singapore
+  default     = "ap-south-1" # Singapore
 }
 
 variable "az" {
   description = "Availability Zone inside the region"
-  default     = "ap-southt-1a"
+  default     = "ap-south-1a"
 }
 
 variable "key_name" {
