@@ -10,8 +10,8 @@ provider "aws" {
 
 # Change these values before running terraform apply
 variable "region" {
-  description = "AWS region. Mumbai (ap-south-1) already has 5 VPCs, the default limit"
-  default     = "ap-south-1" # Singapore
+  description = "AWS region"
+  default     = "ap-south-1" # Mumbai
 }
 
 variable "az" {
@@ -20,8 +20,10 @@ variable "az" {
 }
 
 variable "key_name" {
-  description = "Key pair (.pem) for the private instance"
+  description = "Key pair (.ppk) for the public instance, used in PuTTY"
   default     = "nrk-tf-K_0.1"
+}
+
 variable "private_key_name" {
   description = "Key pair (.pem) for the private instance"
   default     = "nrk-private-key"
