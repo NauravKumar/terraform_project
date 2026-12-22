@@ -20,8 +20,8 @@ variable "az" {
 }
 
 variable "key_name" {
-  description = "Name of an EC2 key pair IN THE NEW REGION (key pairs belong to one region)"
-  default     = "nrk-tf-K_0.1"
+  description = "Key pair (.pem) for the private instance"
+  default     = "nrk-private-key"
 }
 
 variable "my_ip" {
@@ -213,7 +213,7 @@ resource "aws_instance" "private_instance" {
   instance_type          = "t3.micro"
   subnet_id              = aws_subnet.private.id
   vpc_security_group_ids = [aws_security_group.private_sg.id]
-  key_name               = var.key_name
+  key_name               = var.private_key_name
 
   tags = {
     Name = "naurav_private_instance"
